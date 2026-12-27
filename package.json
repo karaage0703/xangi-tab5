@@ -1,0 +1,12 @@
+{
+  "name": "xangi-tab5-font-tools",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "font": "uv run python tools/build_font.py"
+  },
+  "devDependencies": {
+    "lv_font_conv": "1.5.3"
+  }
+}

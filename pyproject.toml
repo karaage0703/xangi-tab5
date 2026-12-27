@@ -1,0 +1,24 @@
+[project]
+name = "xangi-tab5"
+version = "0.1.0"
+description = "USB text chat bridge for the xangi Tab5 terminal"
+requires-python = ">=3.11"
+dependencies = ["pyserial==3.5"]
+
+[dependency-groups]
+dev = [
+    "fonttools==4.60.1",
+    "pytest>=8,<9",
+    "ruff>=0.11,<1",
+]
+
+[tool.ruff]
+src = ["host"]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+pythonpath = ["host"]
+testpaths = ["tests"]
