@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+project(tab5_preview C)
+set(LV_CONF_PATH "${CMAKE_CURRENT_SOURCE_DIR}/lv_conf.h" CACHE STRING "")
+set(CONFIG_LV_BUILD_EXAMPLES OFF CACHE BOOL "")
+set(CONFIG_LV_BUILD_DEMOS OFF CACHE BOOL "")
+set(CONFIG_LV_USE_THORVG_INTERNAL OFF CACHE BOOL "")
+add_subdirectory("../../firmware/managed_components/lvgl__lvgl" lvgl)
+add_executable(tab5_preview preview.c ../../firmware/main/font_jp.c
+    "$ENV{IDF_PATH}/components/json/cJSON/cJSON.c")
+target_include_directories(tab5_preview PRIVATE . "$ENV{IDF_PATH}/components/json/cJSON")
+target_link_libraries(tab5_preview PRIVATE lvgl::lvgl m)
+target_compile_definitions(tab5_preview PRIVATE LV_LVGL_H_INCLUDE_SIMPLE)

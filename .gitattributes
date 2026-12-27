@@ -1,0 +1,3 @@
+# Unified diffs require context prefixes even before tabs and empty lines.
+firmware/vendor/microlink-patches/*.patch -whitespace
+/release-scripts export-ignore
